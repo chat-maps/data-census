@@ -1,9 +1,10 @@
-# Census layers
+# data-census
 
-Statistics Canada's 2021 census areas with a curated set of census values,
-as [FlatGeobuf](https://flatgeobuf.org/) files that the app reads by HTTP
-range requests: a map fetches only the areas in its view, as whole polygons
-in GeoJSON.
+Census layers for [Chat Maps](https://maps.cldellow.com) ([chat-maps/website](https://github.com/chat-maps/website), `js/plugins/census/`).
+They are Statistics Canada's 2021 census areas with a curated set of census
+values, as [FlatGeobuf](https://flatgeobuf.org/) files that the app reads by
+HTTP range requests: a map fetches only the areas in its view, as whole
+polygons in GeoJSON.
 
 ## Published files
 
@@ -84,14 +85,35 @@ and kept as `.tar.zst` in the bucket under `census/raw/2021/`:
 | `98-401-X2021006_eng_CSV`, `98-401-X2021007_eng_CSV` | Census Profile, DAs and CTs |
 
 ```
-pip install pyogrio shapely pyproj zstandard numpy
-python3 tools/census/build.py --raw work/raw --out work/out --cma 935   # Victoria
-python3 tools/census/build.py --raw work/raw --out work/out --levels ct # Canada
+pip install -r requirements.txt
+python3 build.py --raw work/raw --out work/out --cma 935   # Victoria
+python3 build.py --raw work/raw --out work/out --levels ct # Canada
 ```
 
 `--raw` caches the originals (downloaded from the bucket if missing).
 Values are chosen in `fields.json`: an `id` is a `CHARACTERISTIC_ID` in the
-Census Profile CSVs (`ids` sums several). The "Census data" GitHub Action
+Census Profile CSVs (`ids` sums several). This repo's "Census data" workflow
 builds and publishes, when run by hand (Actions → Census data → Run
 workflow, choosing the levels, or `manifest` after changing only labels or
-groups); it alone holds the bucket's keys.
+groups). It uses the bucket's keys from the organization's secrets. A push
+to `main` (or a `claude/` branch) that changes the build only files new
+uploads of originals, and publishes nothing.
+
+## What comes from where
+
+- **From Statistics Canada, as published:** the boundaries (simplified),
+  DGUIDs, representative points, and every value named by a
+  `CHARACTERISTIC_ID` in `fields.json`.
+- **Derived here:** `csd` (the subdivision where most of an area's people
+  live), `da` for blocks (from the attribute file), sums of several ids
+  (`ids`), `land_km2`, and the field descriptions (`label`, `group`, `kind`,
+  `of`) in `manifest.json`.
+
+## Licence
+
+- **Code:** MIT (see [LICENSE](LICENSE)).
+- **Data:** Statistics Canada, 2021 Census, under the [Open Government
+  Licence – Canada](https://open.canada.ca/en/open-government-licence-canada).
+
+The history of `build.py`, `fields.json`, this README and the workflow was
+carried over from chat-maps/website.
