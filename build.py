@@ -9,13 +9,13 @@ The originals are downloaded by hand (StatCan's site refuses scripts) and
 kept as .tar.zst under census/raw/2021/ in the bucket; this reads them from
 --raw, downloading any missing ones from the bucket's public URL.
 
-  python3 tools/census/build.py --raw work/raw --out work/out --cma 935
-  python3 tools/census/build.py --raw work/raw --out work/out          # Canada
+  python3 build.py --raw work/raw --out work/out --cma 935
+  python3 build.py --raw work/raw --out work/out          # Canada
 
 --cma (a census metropolitan area's code: Victoria is 935) or --pr (a
 province's: BC is 59) builds just that region, for trying things out.
 
-Needs: pip install pyogrio shapely pyproj zstandard numpy
+Needs: pip install -r requirements.txt
 """
 import argparse, csv, io, json, os, sys, tarfile, time, urllib.request
 from collections import defaultdict

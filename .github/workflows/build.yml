@@ -1,4 +1,4 @@
-# Census data: builds census layers (tools/census/build.py) from Statistics
+# Census data: builds census layers (build.py) from Statistics
 # Canada's 2021 originals in the chat-maps R2 bucket (served at
 # https://chat-maps-r2.cldellow.com/) and publishes them under
 # census/2021/v1/. Publishing only happens when run by hand; a push just
@@ -12,8 +12,8 @@ on:
         description: "Levels to build and publish (ct, da, db; comma-separated), or manifest: just refresh manifest.json's field descriptions from fields.json"
         default: ct
   push:
-    branches: ["claude/census-**"]
-    paths: [.github/workflows/census.yml, tools/census/**]
+    branches: [main, "claude/**"]
+    paths: [.github/workflows/build.yml, build.py, fields.json]
 
 permissions:
   contents: read
@@ -82,7 +82,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install pyogrio shapely pyproj zstandard numpy
+      - run: pip install -r requirements.txt
       - name: Build
         run: |
           mkdir -p work/out work/raw
@@ -98,7 +98,7 @@ jobs:
           aws s3 sync "s3://$BUCKET/census/raw/2021/" work/raw/ --endpoint-url "$R2_ENDPOINT" --only-show-errors --exclude "*" "${inc[@]}"
           ls -la work/raw
           curl -sSf -o work/out/manifest.json "$PUBLIC/$DEST/manifest.json" || rm -f work/out/manifest.json
-          python3 tools/census/build.py --raw work/raw --out work/out --levels "$LEVELS" --manifest work/out/manifest.json
+          python3 build.py --raw work/raw --out work/out --levels "$LEVELS" --manifest work/out/manifest.json
       - name: Publish
         run: |
           shopt -s nullglob  # a manifest-only run builds no .fgb
