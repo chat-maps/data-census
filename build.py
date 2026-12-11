@@ -27,7 +27,7 @@ import zstandard
 from pyproj import CRS, Transformer
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PUBLIC = "https://chat-maps-r2.cldellow.com/census/raw/2021/"
+PUBLIC = "https://files.furfle.com/census/raw/2021/"
 YEAR = 2021
 RAW = {
     "attr": "2021_92-151_X",

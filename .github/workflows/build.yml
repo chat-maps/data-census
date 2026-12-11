@@ -1,6 +1,6 @@
 # Census data: builds census layers (build.py) from Statistics
 # Canada's 2021 originals in the chat-maps R2 bucket (served at
-# https://chat-maps-r2.cldellow.com/) and publishes them under
+# https://files.furfle.com/) and publishes them under
 # census/2021/v1/. Publishing only happens when run by hand; a push just
 # files new uploads.
 name: Census data
@@ -27,9 +27,9 @@ env:
   AWS_DEFAULT_REGION: auto
   AWS_REQUEST_CHECKSUM_CALCULATION: when_required
   AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
-  R2_ENDPOINT: https://ce5627cfc65c8b54d40bb91c0ba7298b.r2.cloudflarestorage.com
+  R2_ENDPOINT: https://8bff8eb260187c73b1cbd37122c44312.r2.cloudflarestorage.com
   BUCKET: chat-maps
-  PUBLIC: https://chat-maps-r2.cldellow.com
+  PUBLIC: https://files.furfle.com
 
 jobs:
   # The originals are downloaded by hand (StatCan's site refuses scripts and
