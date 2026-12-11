@@ -1,6 +1,6 @@
 # data-census
 
-Census layers for [Chat Maps](https://maps.cldellow.com) ([chat-maps/website](https://github.com/chat-maps/website), `js/plugins/census/`).
+Census layers for [Chat Maps](https://www.furfle.com) ([chat-maps/website](https://github.com/chat-maps/website), `js/plugins/census/`).
 They are Statistics Canada's 2021 census areas with a curated set of census
 values, as [FlatGeobuf](https://flatgeobuf.org/) files that the app reads by
 HTTP range requests: a map fetches only the areas in its view, as whole
@@ -8,7 +8,7 @@ polygons in GeoJSON.
 
 ## Published files
 
-Under `https://chat-maps-r2.cldellow.com/census/2021/v1/`:
+Under `https://files.furfle.com/census/2021/v1/`:
 
 | File | Areas | Values |
 |---|---|---|
